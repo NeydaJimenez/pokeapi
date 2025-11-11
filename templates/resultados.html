@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Resultado Pokémon{% endblock %}
+{% block content %}
+<div class="card text-center bg-danger-subtle text-dark p-4 shadow" style="max-width: 450px; border-radius: 1rem;">
+    <div class="card-body">
+    <h2 class="fw-bold mb-3">{{ pokemon.name }}</h2>
+    <img src="{{ pokemon.image }}" alt="{{ pokemon.name }}" class="img-fluid" style="width:150px;">
+    <p class="mt-2"><strong>ID:</strong> {{ pokemon.id }}</p>
+    <p><strong>Tipo:</strong> {{ ', '.join(pokemon.types) }}</p>
+    <p><strong>Altura:</strong> {{ pokemon.height }} m</p>
+    <p><strong>Peso:</strong> {{ pokemon.weight }} kg</p>
+
+    <a href="/" class="btn btn-outline-primary mt-3">Volver a buscar</a>
+    </div>
+</div>
+{% endblock %}

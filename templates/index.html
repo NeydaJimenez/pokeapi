@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Buscar Pokémon{% endblock %}
+{% block content %}
+<div class="card text-center bg-danger-subtle text-dark p-4 shadow" style="max-width: 450px; border-radius: 1rem;">
+    <div class="card-body">
+    <h2 class="fw-bold mb-3">Pokédex</h2>
+    <p>Busca información de cualquier Pokémon</p>
+
+    <form method="POST">
+        <div class="input-group mb-3">
+        <input type="text" name="pokemon" class="form-control" placeholder="Ingresa nombre o ID (ej: pikachu, 25)" required>
+        <button class="btn btn-primary" type="submit" name="buscar">Buscar</button>
+        </div>
+        <button class="btn btn-warning w-100 fw-bold mb-3" type="submit" name="aleatorio">Pokémon Aleatorio</button>
+    </form>
+
+    {% if error %}
+        <div class="alert alert-warning mt-2">{{ error }}</div>
+    {% endif %}
+
+    </div>
+</div>
+{% endblock %}
